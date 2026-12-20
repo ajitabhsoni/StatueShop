@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fbbf24; }
+  50% { text-shadow: 0 0 20px #fff, 0 0 40px #fbbf24, 0 0 60px #fbbf24; }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* ============ 3D ENGINE ============ */
+.perspective-1000 { perspective: 1000px; }
+.perspective-1500 { perspective: 1500px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+
+/* 3D Card — mouse tilt JS se aayega, ye fallback hover hai */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+.card-3d:hover {
+  box-shadow: 0 30px 60px -20px rgba(245, 158, 11, 0.45);
+}
+
+/* 3D entrance animation */
+@keyframes card-enter {
+  0% { opacity: 0; transform: perspective(1000px) rotateX(35deg) translateY(60px) scale(0.85); }
+  100% { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0) scale(1); }
+}
+.animate-card-enter { animation: card-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Hero slow zoom */
+@keyframes slow-zoom {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.15); }
+}
+.animate-slow-zoom { animation: slow-zoom 18s ease-in-out infinite alternate; }
+
+/* Floating glow orbs (3D depth) */
+@keyframes float-orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+  50% { transform: translate3d(20px, -30px, 80px) scale(1.15); opacity: 0.8; }
+}
+.animate-float-orb { animation: float-orb 7s ease-in-out infinite; }
+
+/* 3D rotating ring behind hero text */
+@keyframes spin-ring {
+  from { transform: rotateX(60deg) rotateZ(0deg); }
+  to { transform: rotateX(60deg) rotateZ(360deg); }
+}
+.animate-spin-ring { animation: spin-ring 20s linear infinite; }
+
+/* Page fade up */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out both; }
+
+/* 3D image hover */
+.img-3d {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.group:hover .img-3d {
+  transform: translateZ(40px) scale(1.08) rotateY(4deg);
+}
