@@ -17,6 +17,10 @@ import Profile from "./pages/Profile";
 import OrderReceipt from "./pages/OrderReceipt";
 import AdminDashboard from "./pages/AdminDashboard";
 import PaymentCallback from "./pages/PaymentCallback";
+import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+
+
 // ...
 export default function App() {
   return (
@@ -37,6 +41,9 @@ export default function App() {
               <Route path="/receipt/:id" element={<ProtectedRoute><OrderReceipt /></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
               <Route path="/payment/callback" element={<PaymentCallback />} />
+              // Routes ke andar add karo:
+<Route path="/contact" element={<Contact />} />
+<Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
             </Routes>
           </main>

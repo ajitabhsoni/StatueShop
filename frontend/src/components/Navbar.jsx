@@ -23,10 +23,11 @@ export default function Navbar() {
           <span>Shiv Statues</span>
         </Link>
 
-        {/* Desktop */}
+        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-6 text-sm">
           <Link to="/" className="hover:text-amber-400 transition">Home</Link>
           <Link to="/shop" className="hover:text-amber-400 transition">Shop</Link>
+          <Link to="/contact" className="hover:text-amber-400 transition">Contact Us</Link>
           <Link to="/cart" className="relative hover:text-amber-400 transition">
             Cart
             {count > 0 && (
@@ -45,7 +46,7 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile button */}
+        {/* Mobile Button */}
         <div className="flex items-center gap-4 md:hidden">
           <Link to="/cart" className="relative">
             Cart
@@ -59,10 +60,12 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden mt-3 bg-gray-900 rounded-lg p-4 flex flex-col gap-3 text-sm border border-gray-700">
           <Link to="/" onClick={() => setIsOpen(false)}>Home</Link>
           <Link to="/shop" onClick={() => setIsOpen(false)}>Shop</Link>
+          <Link to="/contact" onClick={() => setIsOpen(false)}>Contact Us</Link>
           {user ? (
             <>
               <Link to={user.role === "admin" ? "/admin" : "/profile"} onClick={() => setIsOpen(false)}>

@@ -47,8 +47,7 @@ export default function ProductDetail() {
   const load = () => {
     axios.get(`${import.meta.env.VITE_API_URL}/products/${id}`).then((r) => {
       setProduct(r.data);
-      if (r.data.colors?.length > 0) setSelectedColor(r.data.colors[0]); // pehla color default
-      else setSelectedColor("");
+       setSelectedColor(r.data.colors?.[0] || "");
     });
   };
 
